@@ -1,0 +1,17 @@
+port: 65001
+localrepo: /tmp/dfdaemon
+registry_mirror:
+  remote: https://index.docker.io
+  insecure: true
+proxies:
+  - regx: blobs/sha256.*
+  - regx: ^http://a\.b/
+    direct: true
+    redirect: c.d
+hijack_https:
+  hosts:
+    - regx: .*
+      insecure: true
+ratelimit: 20M
+supernodes:
+  - 127.0.0.1:8002

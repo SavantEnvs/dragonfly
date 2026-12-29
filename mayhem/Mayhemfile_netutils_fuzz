@@ -1,0 +1,9 @@
+project: savantenvs/dragonfly
+target: netutils_fuzz
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/netutils_fuzz/testsuite
+cmds:
+  - cmd: /mayhem/netutils_fuzz
+    libfuzzer: true
+    timeout: 5

@@ -1,0 +1,17 @@
+package uploader
+
+import "strings"
+
+// FuzzParseParamsSplit feeds parseParams the three values the peer server reads from a
+// request: the Range header, the piece number and the piece size, split on newlines.
+// (Upstream's own FuzzParseParams passes one string as all three, so never reaches the range code.)
+func FuzzParseParamsSplit(data []byte) int {
+	parts := strings.Split(string(data), "\n")
+	if len(parts) != 3 {
+		return -1
+	}
+	if _, err := parseParams(parts[0], parts[1], parts[2]); err != nil {
+		return 0
+	}
+	return 1
+}

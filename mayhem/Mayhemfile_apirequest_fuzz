@@ -1,0 +1,9 @@
+project: savantenvs/dragonfly
+target: apirequest_fuzz
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/apirequest_fuzz/testsuite
+cmds:
+  - cmd: /mayhem/apirequest_fuzz
+    libfuzzer: true
+    timeout: 5

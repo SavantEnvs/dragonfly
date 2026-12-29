@@ -1,0 +1,9 @@
+project: savantenvs/dragonfly
+target: bitmap_fuzz
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/bitmap_fuzz/testsuite
+cmds:
+  - cmd: /mayhem/bitmap_fuzz
+    libfuzzer: true
+    timeout: 5
